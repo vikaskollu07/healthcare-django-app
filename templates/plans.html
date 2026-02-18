@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Insurance Plans</h2>
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h4>Basic Plan</h4>
+            <h5 class="text-primary">$199 / month</h5>
+            <ul>
+                <li>General Consultation</li>
+                <li>Emergency Coverage</li>
+                <li>Basic Lab Tests</li>
+            </ul>
+            <button class="btn btn-primary">Choose Plan</button>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h4>Premium Plan</h4>
+            <h5 class="text-success">$399 / month</h5>
+            <ul>
+                <li>Full Hospital Coverage</li>
+                <li>Specialist Doctors</li>
+                <li>Advanced Diagnostics</li>
+            </ul>
+            <button class="btn btn-success">Choose Plan</button>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow p-3">
+            <h4>Family Plan</h4>
+            <h5 class="text-warning">$599 / month</h5>
+            <ul>
+                <li>Coverage for 4 Members</li>
+                <li>Maternity Benefits</li>
+                <li>Annual Health Checkups</li>
+            </ul>
+            <button class="btn btn-warning">Choose Plan</button>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

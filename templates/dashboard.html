@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Dashboard</h2>
+
+<div style="display:flex; gap:20px;">
+    <div>
+        <h3>Total Patients</h3>
+        <h1>{{ total_patients }}</h1>
+    </div>
+    <div>
+        <h3>Total Billing</h3>
+        <h1>${{ total_billing }}</h1>
+    </div>
+</div>
+
+<hr>
+
+<h3>Gender Distribution</h3>
+<canvas id="genderChart"></canvas>
+
+<h3>Monthly Revenue</h3>
+<canvas id="revenueChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const genders = JSON.parse('{{ genders|escapejs }}');
+const genderCounts = JSON.parse('{{ gender_counts|escapejs }}');
+const months = JSON.parse('{{ months|escapejs }}');
+const monthlyTotals = JSON.parse('{{ monthly_totals|escapejs }}');
+
+new Chart(document.getElementById('genderChart'), {
+    type: 'pie',
+    data: {
+        labels: genders,
+        datasets: [{
+            label: 'Gender Distribution',
+            data: genderCounts
+        }]
+    }
+});
+
+new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+        labels: months,
+        datasets: [{
+            label: 'Revenue',
+            data: monthlyTotals
+        }]
+    }
+});
+</script>
+
+{% endblock %}
